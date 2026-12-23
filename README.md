@@ -4,6 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live%20Web%20App-GitHub%20Pages-285e54.svg)](https://ohhyeongeun.github.io/Seongri-Education/)
+
+> **웹 수양관 바로가기 (GitHub Pages)**: https://ohhyeongeun.github.io/Seongri-Education/
 
 ---
 
