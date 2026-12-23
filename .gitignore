@@ -1,0 +1,28 @@
+# Raw scanned images of modern facsimile editions must never be committed
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Local user cultivation logs
+*.db
+*.sqlite3
+user_journal.json
+.seongri_data/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
