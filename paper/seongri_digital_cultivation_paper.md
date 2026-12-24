@@ -213,7 +213,5 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 - Tangney, J. P., Baumeister, R. F., & Boone, A. L. (2004). High self-control predicts good adjustment, less pathology, better grades, and interpersonal success. *Journal of Personality*, 72(2), 271–324.
 - Vohs, K. D., Schmeichel, B. J., Lohmann, S., et al. (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. *Psychological Science*, 32(10), 1566–1581. https://doi.org/10.1177/0956797621989733
 - Twenge, J. M. (2017). *iGen: Why Today's Super-Connected Kids Are Growing Up Less Rebellious, More Tolerant, Less Happy*. Atria Books.
-- 금장태 (2003). 《조선조 유학사상 연구》. 서울대학교출판부.
-- 문용린 (2004). 《도덕성 발달 이론과 교육》. 학지사.
-- 이승환 (2012). 《유가사상의 사회철학적 재조명》. 고려대학교출판부.
-- 한형조 (2008). 《주희에서 정약용으로: 조선유학의 철학적 패러다임 연구》. 세계사.
+- 이승환 (1998). 《유가사상의 사회철학적 재조명》. 고려대학교출판부.
+- 한형조 (1996). 《주희에서 정약용으로: 조선유학의 철학적 패러다임 연구》. 세계사.
