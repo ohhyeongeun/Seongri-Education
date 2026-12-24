@@ -119,6 +119,16 @@ class TestWebAssets(unittest.TestCase):
         self.assertIn("renderRadar", app_js)
 
 
+class TestTranslation(unittest.TestCase):
+    def test_jungyong_is_complete_and_unabridged(self) -> None:
+        text = (ROOT / "translation" / "05_jungyong_full_translation.md").read_text(encoding="utf-8")
+        for number in range(1, 34):
+            self.assertIn(f"### 제{number}장 ", text)
+        self.assertNotIn("…", text)
+        for phrase in ("修身則道立", "今夫天", "百世以俟聖人而不惑，知人也", "溥博如天", "以永終譽"):
+            self.assertIn(phrase, text)
+
+
 class TestResearchPipeline(unittest.TestCase):
     def test_pilot_generation_and_statistical_analysis(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -17,7 +17,7 @@
 
 ## Abstract
 
-In an era characterized by digital hyper-connectivity and algorithmic distraction, contemporary character education frequently suffers from a persistent knowing–doing gap. This study investigates the 1820 Joseon royal edition of the *Great Learning* and the *Doctrine of the Mean* with vernacular Korean annotations (*Daehak·Jungyong Bueonhae*, Gyeongjin Royal Cabinet Woodblock Edition) to design, implement, and formulate an empirical validation framework for a digital self-cultivation educational program (*Seongri-Education*).
+In an era characterized by digital hyper-connectivity and algorithmic distraction, contemporary character education frequently suffers from a persistent knowing–doing gap. This study investigates the 1820 Joseon royal edition of the *Great Learning* and the *Doctrine of the Mean* together with the vernacular Korean *Eonhae* (consulted through a modern facsimile, *Daehak·Jungyong Bueonhae*, that combines the two) to design, implement, and formulate an empirical validation framework for a digital self-cultivation educational program (*Seongri-Education*).
 
 Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo Daewang Eoje*), Zhu Xi’s *Daxue Zhangju* and *Zhongyong Zhangju*, and the Joseon vernacular *Eonhae*, we demonstrate that King Yeongjo’s critique of textual alienation—*“the book remains the book, and I remain myself”* (*seojaseo ajaja*)—directly mirrors modern challenges in moral education. Synthesizing the complementary structure (*pyori*) of *Daxue*’s Three Guiding Principles and Eight Steps with *Zhongyong*’s Mind of Desire vs. Moral Mind (*insim–dosim*), Equilibrium and Harmony (*junghwa*), and Fivefold Method of Learning (*bakhak, simmun, sinsa, myeongbyeon, dokhaeng*), we establish a six-stage cyclical pedagogy: **Ipji (Aspiration), Geogyeong (Reverent Mindfulness), Gungri (Principled Inquiry), Yeokhaeng (Moral Action), Seongchal (Conscientious Reflection), and Susin (Lifelong Cultivation)**. We translate this framework into an open-source web and CLI software platform featuring parallel classical-modern reading, guided mindfulness timers, structured ethical inquiry worksheets, daily *sindok* (vigilance in solitude) journaling, and a six-competency radar dashboard. Finally, we specify a six-week quasi-experimental mixed-methods validation design integrating a 30-item Seongri Cultivation Competency Scale (SCCS-30), moral judgment assessment, self-control scales, and an automated Python statistical evaluation pipeline.
 
@@ -33,7 +33,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 
 그러나 현행 학교 및 성인 대상 인성교육은 두 가지 구조적 한계를 노정한다. 첫째, 덕목을 추상적 지식으로 전달하거나 일회성 캠페인에 그쳐 일상적 행동 변화로 이어지지 못하는 **지행괴리(Knowing-Doing Gap)** 문제이다. 둘째, 인성교육을 정서적 위로(힐링)에만 국한하거나 반대로 외적 규율 준수에만 치우쳐, 인지적 탐구(이치의 이해)와 정서적 안정(마음의 다스림), 윤리적 실천(사회적 책임)을 통합하는 철학적·교육공학적 프레임워크가 부재하다.
 
-이 지점에서 조선시대 500여 년간 인격 형성과 사회 윤리의 핵심 교육과정으로 기능해 온 **성리학(性理學)**, 특히 사서(四書) 중에서도 학문의 체제와 심성의 원리를 집약한 **《대학(大學)》**과 **《중용(中庸)》**의 수양론은 현대 인성교육의 본질적 대안을 제시한다. 조선 순조 20년(1820) 규장각에서 간행한 **경진신간 내각장판(庚辰新刊 內閣藏板) 《대학·중용 부언해》**는 주희의 《장구대전》과 영조대왕 어제(1758), 그리고 누구나 원전을 정확히 읽고 스스로 체득할 수 있도록 난외(欄外)에 병기한 한글 언해(諺解)를 결합한 당대 최고 수준의 전인교육 텍스트였다.
+이 지점에서 조선시대 500여 년간 인격 형성과 사회 윤리의 핵심 교육과정으로 기능해 온 **성리학(性理學)**, 특히 사서(四書) 중에서도 학문의 체제와 심성의 원리를 집약한 **《대학(大學)》**과 **《중용(中庸)》**의 수양론은 현대 인성교육의 본질적 대안을 제시한다. 조선 순조 20년(1820) 규장각에서 간행한 **경진신간 내각장판(庚辰新刊 內閣藏板)** 《대학장구대전》·《중용장구대전》과, 같은 해 같은 곳에서 별책으로 간행한 《대학언해》·《중용언해》는 관에서 정본과 한글 풀이를 함께 보급한 경전 교육 텍스트였다. 본 연구는 이 둘을 한 책으로 엮은 현대 영인본 《대학·중용 부언해》(학민문화사, 2022)를 대조 저본으로 삼는다.
 
 ### 2. 연구 목적 및 연구 문제
 
@@ -56,7 +56,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 
 ### 2. 인심(人心)·도심(道心)설과 현대 자기통제력 이론의 수렴
 
-주희가 《중용장구서》에서 정식화한 16자 심전(**人心惟危, 道心惟微, 惟精惟一, 允執厥中**)은 현대 인지심리학 및 자기조절(Self-Regulation) 연구와 놀라울 만큼 정교한 구조적 상응을 보인다.
+주희가 《중용장구서》에서 정식화한 16자 심전(**人心惟危, 道心惟微, 惟精惟一, 允執厥中**)은 현대 인지심리학 및 자기조절(Self-Regulation) 연구의 개념과 견주어 읽을 수 있다. 다음 표는 교육 설계를 위해 연구자가 제안하는 해석적 비교이며, 두 체계가 같은 대상을 가리킨다거나 심리학 연구가 성리학의 심성론을 입증한다는 뜻은 아니다. 특히 인심·도심은 지각의 도덕적 근원에 따른 구분이고, 시스템 1·2는 처리 방식에 따른 구분이라는 점에서 다르다.
 
 | 성리학 개념 (《중용장구서》) | 성리학적 정의 | 현대 심리학·교육학 대응 개념 |
 |---|---|---|
@@ -66,7 +66,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 | **유일(惟一)** | 본심의 바름을 굳게 지켜 잠시도 떠나지 않음 | 목표 유지력, 실행 의도(Gollwitzer, 1999), 자기통제력(Tangney et al., 2004) |
 | **윤집궐중(允執厥中)** | 도심이 주인이 되고 인심이 명을 들어 지나침과 모자람이 없는 조화를 이룸 | 정서-인지 통합적 도덕 판단, 상황 적합적 실천 지혜(Phronesis) |
 
-특히 주목할 점은 성리학이 인심을 제거 대상인 절대악으로 보지 않고, **“도심이 늘 한 몸의 주인이 되고 인심이 그 명령을 듣게 하는(道心常為一身之主, 人心每聽命焉)”** 통합적 조화를 지향한다는 점이다. 이는 무리한 억압이 오히려 자아 고갈(Ego Depletion)을 부른다는 현대 자기통제 연구(Baumeister et al., 2007)와 일치하며, 가치 내면화와 정서 조절을 결합한 지속가능한 수양 전략을 제공한다.
+특히 주목할 점은 성리학이 인심을 제거 대상인 절대악으로 보지 않고, **“도심이 늘 한 몸의 주인이 되고 인심이 그 명령을 듣게 하는(道心常為一身之主, 人心每聽命焉)”** 통합적 조화를 지향한다는 점이다. 이는 억압보다 가치 내면화와 정서 조절을 결합하는 수양 전략을 시사한다. 자기통제를 쓰면 이후의 자기통제가 약해진다는 자아 고갈(Ego Depletion) 가설(Baumeister et al., 2007)이 관련 이론으로 자주 거론되지만, 36개 연구실이 참여한 사전등록 재현 연구에서는 효과가 매우 작고 유의하지 않았으므로($d = 0.06$; Vohs et al., 2021) 본 연구는 이를 근거로 삼지 않는다.
 
 ### 3. 《대학》과 《중용》의 교육철학적 표리(表裏) 구조
 
@@ -80,7 +80,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 
 ### 1. 영조대왕 어제(1758)의 교육학적 문제의식: ‘서자서 아자아(書自書, 我自我)’
 
-본 연구가 대조 저본으로 삼은 경진신간 내각장판(1820) 《대학·중용 부언해》 권두에는 영조 34년(1758) 영조 임금이 65세에 친히 지은 〈영조대왕 어제〉 7면이 수록되어 있다. 영조는 19세, 29세, 63세, 그리고 65세에 이르기까지 평생 《대학》과 《중용》을 반복 강독하며 느낀 가장 깊은 탄식을 다음과 같이 토로한다.
+본 연구가 대조 저본으로 삼은 경진신간 내각장판(1820) 계통의 영인본 《대학·중용 부언해》 권두에는 영조 34년(1758) 영조 임금이 65세에 친히 지은 〈영조대왕 어제〉 7면이 수록되어 있다. 영조는 19세, 29세, 63세, 그리고 65세에 이르기까지 평생 《대학》과 《중용》을 반복 강독하며 느낀 가장 깊은 탄식을 다음과 같이 토로한다.
 
 > “이 책은 《중용》과 서로 표리를 이루어 차례와 조리가 이토록 명료한데도, 배우는 자들이 오히려 **책은 책대로 있고 나는 나대로 있으니(書自書, 我自我)** 어찌 탄식을 이길 수 있겠는가! 아, 명덕은 어디에 있는가? 곧 나의 한마음에 있다.” (〈영조대왕 어제〉, 원본 p.2–3)
 
@@ -88,7 +88,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 
 ### 2. 조선 언해(諺解)의 보편 교육 정신과 현대 디지털 접근성
 
-경진신간 내각장판의 두드러진 특징은 한문 원문 및 주자 장구·대전 주석의 상단 난외에 조선시대 한글 언해(예: “大學의 道는 明德을 밝힘에 있으며…”, “하늘이 명하신 것을 성이라 이르고…”)를 정밀하게 병기했다는 점이다. 이는 성리학의 수양 지혜를 소수 엘리트 한문학자의 전유물로 두지 않고, 모국어를 통해 누구나 문맥의 미세한 결을 이해하고 자기 수양의 거울로 삼게 하려는 **보편적 교화(化民成俗)** 정신의 산물이다. 본 프로젝트는 이 전통을 계승하여, 한문 원문—조선 언해—현대 한국어 번역—성리학 주석을 한 화면에서 병렬 대조할 수 있는 디지털 원전 학습관으로 재해석하였다.
+1820년 내각은 한문 대전본과 함께 언해본을 간행하였다. 규장각 책판 목록에는 1820년 내각판 《중용장구대전》과 《중용언해》가 별개의 책으로 올라 있다. 본 연구가 저본으로 삼은 현대 영인본은 이 언해(예: “大學의 道는 明德을 밝힘에 있으며…”, “하늘이 명하신 것을 성이라 이르고…”)를 한문 원문과 주석의 상단 난외에 붙여 엮은 것으로, 난외 병기 자체는 1820년 판본의 특징이 아니라 영인본의 편집으로 보인다(1820년 원본 실물은 확인하지 못하였다). 그럼에도 언해본의 관찬 간행은 경전의 뜻을 한글로 풀어 독자를 넓히려 한 노력으로 읽을 수 있으며, 이는 **교화(化民成俗)**의 이념과 통한다. 본 프로젝트는 이 전통을 계승하여, 한문 원문—조선 언해—현대 한국어 번역—성리학 주석을 한 화면에서 병렬 대조할 수 있는 디지털 원전 학습관으로 재해석하였다.
 
 ### 3. 도덕적 판단력과 자기통제력 함양을 위한 6단계 수양 모델 도출
 
@@ -153,7 +153,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 
 본 디지털 수양 교육 프로그램의 실증적 효과를 검증하기 위하여 **비동등 통제집단 사전-사후-추후 준실험 설계(Non-equivalent Control Group Pretest–Posttest–Follow-up Quasi-Experimental Design)**에 질적 성찰 일지 내용 분석을 결합한 **설명적 순차 혼합연구(Explanatory Sequential Mixed-Methods Design)**를 채택한다.
 
-- **연구 대상**: 대학생 및 일반 성인 학습자 총 $N = 120$명 (실험집단 $n = 60$, 대기통제집단 $n = 60$; 검정력 $1-\beta = 0.80$, 유의수준 $\alpha = 0.05$, 중간 효과크기 $d = 0.50$ 기준 G\*Power 산출 표본 수 확보).
+- **연구 대상**: 대학생 및 일반 성인 학습자 총 $N = 144$명 모집 (실험집단 $n = 72$, 대기통제집단 $n = 72$). 독립표본 양측 $t$-검정에서 검정력 $1-\beta = 0.80$, 유의수준 $\alpha = 0.05$, 중간 효과크기 $d = 0.50$을 충족하려면 분석 시점에 집단당 64명(총 128명)이 필요하며, 여기에 탈락률 10%를 가정하였다.
 - **처치 기간 및 절차**:
   - **사전 검사($T_0$, 0주차)**: 모든 참여자 대상 SCCS-30, 도덕적 판단력 검사, 자기통제력 척도, 마음챙김 척도 실시.
   - **교육 처치(1–6주차, 총 42일)**: 실험집단은 주당 1단계씩 6단계 교육과정과 매일 15분 내외의 `Seongri-Education` 디지털 수양 루프(원전 1절 읽기 + 거경 정좌 + 주 2회 궁리 워크시트 + 매일 저녁 신독 성찰록)를 수행. 통제집단은 동일 기간 일반 교양 독서 활동 수행(사후 검사 후 프로그램 개방).
@@ -195,7 +195,8 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 ## 참고문헌
 
 ### 1. 원전 자료
-- 《大學·中庸 附諺解》 (庚辰新刊 內閣藏板, 1820). 영조대왕 어제(1758), 주희 《大學章句》·《中庸章句》(1189), 명 호광 등 편 《四書大全》(1415), 조선 선조 명찬 《四書諺解》(1590) 수록.
+- 서울대학교 규장각한국학연구원. 「규장각 소장 책판의 현황과 가치」. https://kyudb.snu.ac.kr/brd/viewBrd.do?siteCd=DBSP&menuId=10021&postSeq=10520&listChk=tree&mid=HEJ&book_cate=HEJ22&focus=d11sd113
+- 《大學·中庸 附諺解》 (庚辰新刊 內閣藏板 1820 계통, 학민문화사 영인본, 2022). 영조대왕 어제(1758), 주희 《大學章句》·《中庸章句》(1189), 명 호광 등 편 《四書大全》(1415), 조선 선조 명찬 《四書諺解》(1590) 수록.
 - 주희(朱熹) 저, 성백효 역주 (2015). 《대학·중용집주》. 전통문화연구회.
 - 이황(李滉) 저 (1568). 《성학십도(聖學十圖)》.
 - 이이(李珥) 저 (1577). 《격몽요결(擊蒙要訣)》.
@@ -210,6 +211,7 @@ Through close textual analysis of King Yeongjo’s 1758 Royal Preface (*Yeongjo 
 - Kohlberg, L. (1981). *The Philosophy of Moral Development*. Harper & Row.
 - Rest, J. R., Narvaez, D., Thoma, S. J., & Bebeau, M. J. (1999). DIT2: Devising and testing a revised instrument of moral judgment. *Journal of Educational Psychology*, 91(4), 644–659.
 - Tangney, J. P., Baumeister, R. F., & Boone, A. L. (2004). High self-control predicts good adjustment, less pathology, better grades, and interpersonal success. *Journal of Personality*, 72(2), 271–324.
+- Vohs, K. D., Schmeichel, B. J., Lohmann, S., et al. (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. *Psychological Science*, 32(10), 1566–1581. https://doi.org/10.1177/0956797621989733
 - Twenge, J. M. (2017). *iGen: Why Today's Super-Connected Kids Are Growing Up Less Rebellious, More Tolerant, Less Happy*. Atria Books.
 - 금장태 (2003). 《조선조 유학사상 연구》. 서울대학교출판부.
 - 문용린 (2004). 《도덕성 발달 이론과 교육》. 학지사.
