@@ -22,11 +22,24 @@
     reflections: []
   };
 
+  const str = (v) => (typeof v === "string" ? v : "");
+  const num = (v, d=0) => { const n=Number(v); return Number.isFinite(n)?n:d; };
+  const boolMap = (v) => { const o={}; if(v&&typeof v==="object"&&!Array.isArray(v)) for(const [k,val] of Object.entries(v)) if(/^[A-Za-z0-9_-]+$/.test(k)) o[k]=Boolean(val); return o; };
+  function sanitizeState(v) {
+    const out = structuredClone(defaultState);
+    if (!v || typeof v !== "object" || Array.isArray(v)) return out;
+    out.ipjiStatement=str(v.ipjiStatement); out.quoteIndex=Math.max(0,Math.trunc(num(v.quoteIndex)));
+    out.completedTasks=boolMap(v.completedTasks); out.passedQuizzes=boolMap(v.passedQuizzes);
+    if(Array.isArray(v.meditations)) out.meditations=v.meditations.filter(x=>x&&typeof x==="object").map(x=>({date:str(x.date),minutes:num(x.minutes),mood:str(x.mood),note:str(x.note)}));
+    if(Array.isArray(v.inquiries)) out.inquiries=v.inquiries.filter(x=>x&&typeof x==="object").map(x=>({date:str(x.date),title:str(x.title),bakhak:str(x.bakhak),simmun:str(x.simmun),sinsa:str(x.sinsa),myeongbyeon:str(x.myeongbyeon),dokhaeng:str(x.dokhaeng)}));
+    if(Array.isArray(v.reflections)) out.reflections=v.reflections.filter(x=>x&&typeof x==="object").map(x=>{const scores={}; STAGE_KEYS.forEach(k=>scores[k]=Math.min(5,Math.max(0,num(x.scores&&x.scores[k],3)))); return {date:str(x.date),scores,average:(STAGE_KEYS.reduce((a,k)=>a+scores[k],0)/STAGE_KEYS.length).toFixed(2),jagyeom:str(x.jagyeom),ilsin:str(x.ilsin)};});
+    return out;
+  }
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(defaultState);
-      return Object.assign(structuredClone(defaultState), JSON.parse(raw));
+      return sanitizeState(JSON.parse(raw));
     } catch (_) {
       return structuredClone(defaultState);
     }
@@ -467,7 +480,7 @@
     list.innerHTML = state.reflections.map((r) => `
       <div class="record-card">
         <h4>${escapeHtml(r.date)} · 평균 ${escapeHtml(r.average)} / 5.0</h4>
-        <p class="muted">입지 ${r.scores.ipji} · 거경 ${r.scores.geogyeong} · 궁리 ${r.scores.gungri} · 역행 ${r.scores.yeokhaeng} · 성찰 ${r.scores.seongchal} · 수신 ${r.scores.susin}</p>
+        <p class="muted">입지 ${escapeHtml(r.scores.ipji)} · 거경 ${escapeHtml(r.scores.geogyeong)} · 궁리 ${escapeHtml(r.scores.gungri)} · 역행 ${escapeHtml(r.scores.yeokhaeng)} · 성찰 ${escapeHtml(r.scores.seongchal)} · 수신 ${escapeHtml(r.scores.susin)}</p>
         <p><strong>자겸(自慊):</strong> ${escapeHtml(r.jagyeom)}</p>
         <p><strong>일신(日新):</strong> ${escapeHtml(r.ilsin)}</p>
       </div>
@@ -542,7 +555,7 @@
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          state = Object.assign(structuredClone(defaultState), imported);
+          state = sanitizeState(imported);
           saveState();
           renderAll();
           alert("수양 기록을 성공적으로 불러왔습니다.");
