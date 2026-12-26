@@ -5,6 +5,7 @@
 *.tif
 *.tiff
 *.pdf
+!paper/*.pdf
 
 # Python
 __pycache__/
