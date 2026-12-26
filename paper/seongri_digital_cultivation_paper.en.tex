@@ -1,0 +1,284 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK KR}
+\setCJKsansfont{Noto Sans CJK KR}
+\setCJKmonofont{Noto Sans Mono CJK KR}
+\xeCJKsetup{CJKspace=true}
+\usepackage{booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em}
+\title{\textbf{Design and Implementation of a Digital Self-Cultivation Program for Neo-Confucian Character Formation}\\[4pt]
+\large Based on Textual Analysis of the 1820 Joseon Royal Edition of the \textit{Great Learning} and the \textit{Doctrine of the Mean}}
+\author{Hyeon-Geun Oh\\[2pt]
+\small Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea\\
+\small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{https://orcid.org/0009-0007-6327-2520}}
+\date{December 2026\\[2pt]\small English translation; the Korean version is the original.}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Digital transformation and algorithm-driven distraction have deepened the ``knowing--doing gap'' that character education faces. This study analyzes the core self-cultivation classics of Joseon Neo-Confucianism, the \textit{Great Learning and Doctrine of the Mean with Vernacular Annotations} (大學·中庸 附諺解; new \textit{gyeongjin} woodblock edition of the Royal Library, 1820), uses that analysis to design and implement a modern digital self-cultivation program (\texttt{Seongri-Education}), and sets out a research design for testing its educational effect.
+
+The textual analysis finds that the failing diagnosed in King Yeongjo's Royal Preface (1758), ``the book remains the book and I remain myself'' (書自書, 我自我), is in essence the same as the limits of today's cognition-heavy moral education. It also finds that the Three Guiding Principles and Eight Steps of the \textit{Great Learning} and the teachings of the \textit{Doctrine of the Mean} on the human mind and the moral mind, on equilibrium and harmony, and on the five elements of learning (博學, 審問, 愼思, 明辨, 篤行) form two sides of one whole and offer systematic principles for cultivating moral judgment and self-control together. Reinterpreting these for instructional design, we derive a six-stage cyclical model: \textbf{setting the will (立志) $\rightarrow$ abiding in reverence (居敬) $\rightarrow$ investigating principle (窮理) $\rightarrow$ vigorous practice (力行) $\rightarrow$ self-examination (省察) $\rightarrow$ cultivating the person (修身)}. We implement an open-source program that combines a web learning environment with a Python command-line engine for daily reflection. We also build a mixed-methods validation protocol, a six-week quasi-experimental pretest--posttest--follow-up design with a control group, linking the 30-item Seongri Cultivation Competency Scale (SCCS-30), a test of moral judgment (K-DIT), and the Brief Self-Control Scale (BSCS), together with an automated statistical pipeline. The study's contribution to character education and educational technology lies in bringing a traditional East Asian philosophy of character into executable open-source educational software and a framework for empirical research.
+
+\medskip
+\noindent\textbf{Keywords:} Neo-Confucianism; \textit{Great Learning}; \textit{Doctrine of the Mean}; 1820 Royal Library edition; digital self-cultivation education; moral judgment; self-control; character-education design
+\end{abstract}
+
+\section*{I. Introduction}
+\subsection*{1. Background and need}
+Modern digital civilization has greatly expanded access to knowledge and the speed of information processing. It has also brought a serious crisis of character: fragmented attention, self-control weakened by the pursuit of immediate pleasure, anonymity and moral laxity online, and a declining capacity for empathy within communities (Twenge, 2017; Baumeister \& Tierney, 2011). As generative artificial intelligence and recommendation algorithms come to stand in for human judgment and decision-making, education that forms people of independent character, with \textbf{moral judgment}, \textbf{inner self-control}, and the ability to set the purpose of their own lives, becomes more urgent.
+
+Current character education in schools and for adults, however, has two structural limits. The first is the \textbf{knowing--doing gap}: virtues are conveyed as abstract knowledge or through one-off campaigns and do not lead to change in daily behavior. The second is that character education is confined to emotional comfort (``healing'') or, at the other extreme, leans toward outward compliance with rules. It lacks a philosophical and instructional framework that integrates cognitive inquiry (understanding principle), emotional stability (governing the mind), and ethical practice (social responsibility).
+
+Here \textbf{Neo-Confucianism (性理學)}, the core curriculum of character formation and social ethics through some 500 years of the Joseon dynasty, offers an alternative that goes to the root of the problem, especially in the theory of self-cultivation found in the \textbf{\textit{Great Learning}} and the \textbf{\textit{Doctrine of the Mean}}, the two of the Four Books that condense the structure of learning and the principles of the mind. The \textbf{\textit{Great Learning and Doctrine of the Mean with Vernacular Annotations}}, published by the Gyujanggak in 1820, the 20th year of King Sunjo, was among the foremost texts of whole-person education of its day. It combined Zhu Xi's commentaries, King Yeongjo's Royal Preface (1758), and Korean vernacular annotations (諺解, \textit{eonhae}) printed in the margins so that anyone could read the classics accurately and make them their own.
+
+\subsection*{2. Purpose and research questions}
+On the basis of a translation and an educational-philosophical analysis of the 1820 edition, this study aims to design and implement a digital program through which people today can practice Neo-Confucian self-cultivation on their own initiative in daily life, and to build a research model for testing its effect empirically. We pose four research questions.
+\begin{enumerate}
+\item \textbf{RQ1:} How do the Neo-Confucian view of the human being and the self-cultivation thought of the 1820 edition connect with modern theories of moral judgment and self-control?
+\item \textbf{RQ2:} When the principle that the \textit{Great Learning} and the \textit{Doctrine of the Mean} are two sides of one whole is reorganized as a modern curriculum, what staged model and system of teaching materials result?
+\item \textbf{RQ3:} What core architecture and interactive functions are needed to implement the resulting six-stage model (setting the will, abiding in reverence, investigating principle, vigorous practice, self-examination, cultivating the person) as a digital program?
+\item \textbf{RQ4:} What research design and analytical procedure are suited to testing the program's effect on learners' moral judgment, self-control, and cultivation competency?
+\end{enumerate}
+
+\section*{II. Theoretical Background: The Neo-Confucian View of the Human Being and Philosophy of Education}
+\subsection*{1. Original nature (本然之性) and physical nature (氣質之性)}
+Neo-Confucianism does not regard human beings as mere organisms seeking to satisfy desires or as passive products of their environment. Chapter 1 of the \textit{Doctrine of the Mean} declares the source of human nature and education as follows.
+\begin{quote}\small
+\textbf{[Primary source]} \textit{Doctrine of the Mean in Chapters and Sentences}, ch.~1 (1820 edition, p.~26)\\
+\textbf{Text:} 天命之謂性，率性之謂道，修道之謂教。\\
+\textbf{Joseon \textit{eonhae}, in English:} What Heaven has decreed is called nature; following nature is called the Way; cultivating the Way is called teaching.
+\end{quote}
+Zhu Xi glosses this by stating that ``nature is principle (理).'' In his Preface to the \textit{Great Learning in Chapters and Sentences} (1189) he explains that all human beings equally receive at birth the \textbf{original nature}, the universal moral principles of humaneness, rightness, propriety, and wisdom, but that education and cultivation are needed because of variation in \textbf{physical nature}.
+\begin{quote}\small
+\textbf{[Primary source]} Zhu Xi, Preface to the \textit{Great Learning} (1189; 1820 edition, pp.~19--20)\\
+\textbf{Text:} 蓋自天降生民，則既莫不與之以仁義禮智之性矣。然其氣質之稟或不能齊，是以不能皆有以知其性之所有而全之也。\\
+\textbf{Translation:} When Heaven gave birth to the people, there was none on whom it did not bestow the nature of humaneness, rightness, propriety, and wisdom. Yet their endowment of physical disposition is sometimes uneven, and so not all are able to know what their nature contains and bring it to completion.
+\end{quote}
+In his commentary on the classic text of the \textit{Great Learning}, Zhu Xi also defines \textbf{bright virtue (明德)} as ``what a person obtains from Heaven: empty, spiritual, and unobscured, possessing all principles and responding to all affairs'' (人之所得乎天，而虛靈不昧，以具眾理而應萬事者也). Education in Neo-Confucianism, ``cultivating the Way,'' is therefore not the forcible instilling of external norms. It is a \textbf{process of ``restoring nature'' (復性)}: correcting the imbalances of one's disposition and selfish desire (人欲之私) so that learners recover for themselves the bright virtue and moral mind originally within them.
+
+\subsection*{2. The human mind (人心) and moral mind (道心) alongside modern theories of self-control}
+The sixteen-character formula set out by Zhu Xi in his Preface to the \textit{Doctrine of the Mean} (1189), \textbf{人心惟危, 道心惟微, 惟精惟一, 允執厥中} (``The human mind is precarious; the moral mind is subtle. Be discerning, be single-minded, and hold fast to the mean''), and his account of how the two minds relate, show a detailed structural correspondence with modern cognitive psychology and research on self-regulation.
+\begin{quote}\small
+\textbf{[Primary source]} Zhu Xi, Preface to the \textit{Doctrine of the Mean} (1189; 1820 edition, pp.~8--11)\\
+\textbf{Text:} 心之虛靈知覺，一而已矣，而以為有人心、道心之異者，則以其或生於形氣之私，或原於性命之正，而所以為知覺者不同，是以或危殆而不安，或微妙而難見耳。……精則察夫二者之間而不雜也，一則守其本心之正而不離也。從事於斯，無少間斷，必使道心常為一身之主，而人心每聽命焉，則危者安、微者著，而動靜云為自無過不及之差矣。\\
+\textbf{Translation:} The mind's empty and spiritual awareness is one and one only. That we nevertheless distinguish a human mind and a moral mind is because awareness differs according to whether it arises from the selfishness of the physical form or originates in the correctness of nature and the decree; hence it is at times precarious and uneasy, at times subtle and hard to see. \ldots{} To be discerning is to examine the space between the two so that they do not mix; to be single-minded is to guard the correctness of the original mind and not depart from it. If one works at this without the slightest interruption, making the moral mind always the master of one's person and having the human mind always heed its command, then what is precarious becomes secure and what is subtle becomes manifest, and in movement and rest, speech and action, there will naturally be no error of excess or deficiency.
+\end{quote}
+
+\begin{table}[htbp]
+\centering
+\caption{Neo-Confucian concepts and corresponding modern concepts. Source: author's interpretation; correspondence does not mean identity.}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} L L}
+\toprule
+\textbf{Concept (Preface to the \textit{Mean})} & \textbf{Neo-Confucian definition} & \textbf{Corresponding modern concept} \\
+\midrule
+\textbf{Human mind (人心)} & Awareness of physiological and impulsive wants arising from the selfishness of the physical form (形氣之私); precarious if left alone (惟危) & System 1: automatic, impulsive processing; desire oriented to immediate reward (Kahneman, 2011) \\
+\textbf{Moral mind (道心)} & Awareness of moral conscience and universal principle arising from the correctness of nature and the decree (性命之正); subtle and easily missed (惟微) & System 2: deliberate executive function; internalized moral identity (Aquino \& Reed, 2002) \\
+\textbf{Being discerning (惟精)} & Clearly examining the boundary between the two minds so that they do not mix & Metacognitive self-monitoring, cognitive reappraisal, critical ethical reasoning \\
+\textbf{Being single-minded (惟一)} & Firmly guarding the correctness of the original mind without departing from it & Goal maintenance, implementation intentions (Gollwitzer, 1999), self-control (Tangney et al., 2004) \\
+\textbf{Holding fast to the mean (允執厥中)} & The moral mind is master and the human mind heeds its command, achieving harmony without excess or deficiency & Moral judgment integrating emotion and cognition; practical wisdom fitted to circumstance (\textit{phronesis}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+It is notable that Neo-Confucianism does not see the human mind as an absolute evil to be eliminated. It seeks an integrated harmony in which ``the moral mind is always the master of one's person and the human mind always heeds its command'' (道心常為一身之主, 人心每聽命焉). This has something in common with self-control research holding that forced suppression leads to ego depletion (Baumeister et al., 2007). That effect, however, was almost absent in preregistered replications carried out jointly by many laboratories (Hagger et al., 2016; Vohs et al., 2021), so this study uses it only as a point of comparison and not as established evidence. The Neo-Confucian view offers a sustainable strategy of cultivation that combines the internalization of values with the regulation of emotion.
+
+\subsection*{3. The \textit{Great Learning} and the \textit{Doctrine of the Mean} as two sides of one educational philosophy}
+In ``How to Read the \textit{Great Learning}'' (1820 edition, pp.~9--18), Zhu Xi describes the complementary standing of the two classics as follows.
+\begin{quote}\small
+\textbf{[Primary source]} Zhu Xi, ``How to Read the \textit{Great Learning}'' (讀大學法; 1820 edition, pp.~11--14)\\
+\textbf{Text:} 大學是通言學之初終，中庸是指本原極致處。 / 今且熟讀大學作間架，却以他書填補去。\\
+\textbf{Translation:} The \textit{Great Learning} speaks of the beginning and end of learning as a whole; the \textit{Doctrine of the Mean} points to the root and the ultimate. / For now, read the \textit{Great Learning} thoroughly to put up the frame, and then fill it in with the other books.
+\end{quote}
+\begin{itemize}
+\item \textbf{Educational structure of the \textit{Great Learning}:} through the \textbf{Three Guiding Principles (goals)}, manifesting bright virtue, renewing the people, and resting in the highest good (``大學之道，在明明德，在親民，在止於至善''), and the \textbf{Eight Steps}, investigating things, extending knowledge, making the will sincere, rectifying the mind, cultivating the person, regulating the family, ordering the state, and bringing peace to the world (``自天子以至於庶人，壹是皆以修身為本''), it offers the outer frame (間架) of \textbf{cultivating oneself and governing others (修己治人)}, extending inner cognitive and affective cultivation (格致誠正修) to practice in the community (齊治平).
+\item \textbf{Educational structure of the \textit{Doctrine of the Mean}:} through \textbf{caution and apprehension (居敬)} before the feelings arise (``戒慎乎其所不睹，恐懼乎其所不聞'') and \textbf{vigilance in solitude (省察)} after they arise (``莫見乎隱，莫顯乎微，故君子慎其獨也''), it attains equilibrium and harmony (中和). Through the \textbf{five elements of learning (博學之，審問之，慎思之，明辨之，篤行之)} of chapter 20 and ``\textbf{honoring the virtuous nature and following the path of inquiry (尊德性而道問學)}'' of chapter 27, it offers a principle of inner deepening that cultivates intellect and virtue together.
+\end{itemize}
+
+\section*{III. Textual Analysis and Modern Reinterpretation of the 1820 Edition}
+\subsection*{1. The educational concern of King Yeongjo's Royal Preface (1758): ``書自書, 我自我''}
+The 1820 edition used as the base text for this study opens with seven pages of King Yeongjo's Royal Preface, written by the king himself at the age of 65 in the 34th year of his reign (1758). Having read and expounded the two classics repeatedly throughout his life, at the ages of 19, 29, 63, and 65, Yeongjo expresses his deepest lament.
+\begin{quote}\small
+\textbf{[Primary source]} ``Royal Preface of the Great King Yeongjo'' (英祖大王御製; 1758; front matter of the 1820 edition, pp.~2--3)\\
+\textbf{Text:} 然是書與中庸相為表裏，次序條理若是瞭然，而學者其猶書自書、我自我，可勝歎哉！噫！明德在何？即在我一心。明明德之工在何？亦在我一心。若能實下工夫，正若顏子所云「舜何人，余何人」者也。\\
+\textbf{Translation:} ``This book and the \textit{Doctrine of the Mean} are two sides of one whole, and its sequence and order are as clear as this; yet for those who study it, \textbf{the book remains the book and I remain myself (書自書, 我自我)}. How can one lament this enough! Ah, where is bright virtue? It is in this one mind of mine. Where is the work of manifesting bright virtue? It too is in this one mind of mine. If one can truly set to work, it will be just as Yan Hui said: `What sort of man was Shun, and what sort of man am I?'\,''
+\end{quote}
+This diagnosis points straight at the central task that digital character education must solve today. Merely providing the classical text as an e-book or video lecture cannot escape ``the book remains the book and I remain myself.'' What is needed is an interactive learning loop designed so that learners \textbf{set passages of the text directly against their own feelings, conflicts, and choices of the day, reflect, and practice repeatedly (輪回以講, 溫故知新)}.
+
+\subsection*{2. The universal educational spirit of the Joseon vernacular annotations and digital accessibility today}
+A distinctive feature of the 1820 edition is that Joseon Korean vernacular annotations are set carefully in the upper margin above the Classical Chinese text and Zhu Xi's commentaries. The Three Guiding Principles in the classic text of the \textit{Great Learning} and the passage on sincerity of will and vigilance in solitude in commentary chapter 6, for example, correspond closely as follows.
+\begin{quote}\small
+\textbf{[Primary source and Joseon \textit{eonhae}]} 1820 edition, 《大學·中庸 附諺解》
+\begin{itemize}
+\item \textbf{\textit{Great Learning}, classic text:} ``大學之道，在明明德，在親民，在止於至善。''\\
+$\rightarrow$ \textbf{\textit{Eonhae}, in English:} ``The Way of great learning lies in making bright virtue shine, in renewing the people, and in resting in the highest good.''
+\item \textbf{\textit{Great Learning}, commentary ch.~6 (p.~90):} ``所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。故君子必慎其獨也。''\\
+$\rightarrow$ \textbf{\textit{Eonhae}, in English:} ``What is called making the will sincere is not deceiving oneself: it is like hating a bad smell and like loving a beautiful sight. This is called being content in oneself (自慊). Therefore the noble person is always watchful when alone (獨).''
+\end{itemize}
+\end{quote}
+This grew out of a spirit of \textbf{universal edification (化民成俗)}: not leaving the wisdom of Neo-Confucian cultivation as the preserve of a small elite of classical scholars, but enabling anyone, through the mother tongue, to grasp the fine grain of the text and use it as a mirror for self-cultivation. This project carries on that tradition and reinterprets it as a digital classics library in which the Classical Chinese text, the Joseon \textit{eonhae}, a modern Korean translation, and Neo-Confucian commentary can be compared side by side on one screen.
+
+\subsection*{3. Deriving a six-stage cultivation model for moral judgment and self-control}
+From the results of the textual analysis, we integrated the Eight Steps of the \textit{Great Learning} with the five elements of learning, sincerity (誠), and equilibrium and harmony of the \textit{Doctrine of the Mean} into a \textbf{six-stage model of Neo-Confucian human formation} that learners today can practice in daily, weekly, and six-week cycles.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[b/.style={draw,rounded corners,align=center,text width=4.2cm,minimum height=1.15cm,font=\small},>=Stealth]
+\node[b](a){\textbf{1. Setting the will (立志)}\\values and goals};
+\node[b,right=0.8cm of a](c){\textbf{2. Reverence (居敬)}\\focus and calm};
+\node[b,right=0.8cm of c](d){\textbf{3. Principle (窮理)}\\critical inquiry};
+\node[b,below=0.9cm of d](e){\textbf{4. Practice (力行)}\\ethical daily action};
+\node[b,left=0.8cm of e](f){\textbf{5. Examination (省察)}\\solitude, self-correction};
+\node[b,left=0.8cm of f](g){\textbf{6. The person (修身)}\\integration, extension};
+\draw[->](a)--(c);\draw[->](c)--(d);\draw[->](d)--(e);\draw[->](e)--(f);\draw[->](f)--(g);\draw[->](g)--(a);
+\end{tikzpicture}
+\caption{The six-stage cyclical cultivation model. Source: author.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Textual basis, competencies, and modern mechanisms of the six stages. Source: author.}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} L >{\raggedright\arraybackslash}p{3.2cm} L}
+\toprule
+\textbf{Stage} & \textbf{Core textual basis} & \textbf{Core competency} & \textbf{Modern mechanism} \\
+\midrule
+\textbf{1. Setting the will (立志)} & \textit{GL}: manifesting bright virtue, highest good / \textit{DM}: ``what Heaven has decreed is called nature'' / Royal Preface: ``What sort of man was Shun, and what sort of man am I?'' & Moral identity, purpose in life & Goal setting; clarifying intrinsic values \\
+\textbf{2. Abiding in reverence (居敬)} & \textit{GL}: rectifying the mind; knowing where to rest, stability, calm, ease, deliberation, attainment / \textit{DM}: caution and apprehension, equilibrium before the feelings arise & Self-control, attention, emotion regulation & Mindfulness; stabilizing attention through breathing and quiet sitting \\
+\textbf{3. Investigating principle (窮理)} & \textit{GL}: supplementary chapter on investigating things and extending knowledge / \textit{DM}: broad learning, careful inquiry, prudent thought, clear discernment; grasping both ends and using the mean & Moral judgment, critical thinking & Deliberation on ethical dilemmas; multi-perspective reasoning; correcting cognitive bias \\
+\textbf{4. Vigorous practice (力行)} & \textit{GL}: sincerity of will, the way of the measuring square / \textit{DM}: earnest practice, loyalty and reciprocity, the five universal ways & Ethical practice, empathic action & Implementation intentions (if--then plans); habit-forming loops \\
+\textbf{5. Self-examination (省察)} & \textit{GL}: vigilance in solitude, self-contentment, daily renewal / \textit{DM}: seeking the cause in oneself, finding nothing to be ashamed of within & Metacognition, self-correction, moral honesty & Structured reflective journal; feedback-based behavior change \\
+\textbf{6. Cultivating the person (修身)} & \textit{GL}: from cultivating the person to bringing peace to the world / \textit{DM}: ultimate sincerity without cease, completing oneself and completing things & Integration of the whole person, civic membership & Long-term competency tracking; widening social relations and service \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+{\footnotesize \textit{GL}: \textit{Great Learning}; \textit{DM}: \textit{Doctrine of the Mean}.}
+\end{table}
+
+\section*{IV. Design and Implementation of the Digital Program}
+\subsection*{1. Principles of instructional design}
+The program was designed not as a learning management system that simply delivers knowledge but as a \textbf{self-directed cultivation coaching system}, following five design principles.
+\begin{enumerate}
+\item \textbf{Text-to-practice coupling:} every activity (timer, ethical inquiry, reflection record) is linked to a specific passage of the text, \textit{eonhae}, and translation of the two classics, to prevent ``the book remains the book and I remain myself.''
+\item \textbf{Integration of cognition, affect, and action:} reading (cognition), quiet sitting and breathing (affect and attention), ethical analysis (judgment), daily practice checks (action), and reflection in solitude (metacognition) are arranged in a cycle within a single learning session.
+\item \textbf{Non-competitive, intrinsic motivation (自慊):} external rankings and excessive gamification, which can encourage hypocritical display (的然而日亡), are excluded in favor of a visualization of inner reflection (闇然而日章) that compares yesterday's self with today's.
+\item \textbf{Privacy-first local persistence (愼獨):} learners' private reflections are not forcibly sent to an external server but stored on the user's own device (LocalStorage / SQLite and JSON), and exported for research or review only when the user wishes.
+\item \textbf{Open-source reproducibility and light weight:} the program runs immediately with a standard web browser and the Python standard library, without cloud dependencies or a complex build, so that it can be distributed in schools, universities, and communities.
+\end{enumerate}
+
+\subsection*{2. System architecture and main modules}
+The \texttt{Seongri-Education} application has two interfaces: a \textbf{front-end web cultivation hall (\texttt{application/web/})} and a \textbf{terminal CLI cultivation coach (\texttt{application/seongri\_cli/})}.
+\begin{enumerate}
+\item \textbf{Classic Parallel Reader:} instant search and side-by-side reading, by stage and keyword, of the Classical Chinese text, Joseon \textit{eonhae}, modern Korean translation, and cultivation notes for King Yeongjo's Royal Preface, the classic text and ten commentary chapters of the \textit{Great Learning}, and all 33 chapters of the \textit{Doctrine of the Mean}.
+\item \textbf{Six-Stage Curriculum Engine:} learners complete, stage by stage, the core lecture, text reading, self-check quiz, and daily practice task for each stage, and their progress is saved.
+\item \textbf{Geogyeong Mindfulness Timer (居敬):} a quiet-sitting timer of 3, 5, 10, or 15 minutes and a breathing guide (4 seconds in, 4 seconds held, 6 seconds out), with self-recording of the state of mind before and after practice (whether it is biased by anger, fear, fondness, or worry).
+\item \textbf{Gungri Inquiry Lab (窮理), a five-step ethical inquiry worksheet:} everyday moral dilemmas are structured, analyzed, and saved using the framework of chapter 20 of the \textit{Doctrine of the Mean}: \textbf{broad learning (establishing the facts) $\rightarrow$ careful inquiry (asking about stakeholders) $\rightarrow$ prudent thought (applying the measuring square and timeliness) $\rightarrow$ clear discernment (distinguishing rightness from selfish desire) $\rightarrow$ earnest practice (a concrete action plan)}.
+\item \textbf{Daily Seongchal Journal (愼獨):} each evening learners check themselves on the six areas of cultivation using a 1--5 Likert scale and record ``what I practiced well'' today (自慊) and ``what to correct tomorrow'' (日新).
+\item \textbf{Competency Dashboard:} a real-time SVG hexagonal radar chart, cumulative reflection records, consecutive days of practice (an indicator of ``ultimate sincerity without cease''), and JSON backup and restore.
+\item \textbf{Python CLI coach (\texttt{seongri\_app.py}):} supports, from the command line, reading a passage for the day (\texttt{quote}), viewing the six-stage course (\texttt{curriculum}), recording five-step inquiry (\texttt{inquire}), recording reflection in solitude (\texttt{reflect}), the 30-item competency self-assessment (\texttt{assess}), and a cumulative growth report (\texttt{report}).
+\end{enumerate}
+
+\section*{V. Research Design for Testing the Educational Effect}
+\subsection*{1. Research design}
+To test the empirical effect of the program, we adopt an \textbf{explanatory sequential mixed-methods design} that combines a \textbf{non-equivalent control group pretest--posttest--follow-up quasi-experimental design} with content analysis of qualitative reflective journals.
+\begin{itemize}
+\item \textbf{Participants:} $N = 128$ university students and general adult learners (experimental group $n = 64$, waitlist control group $n = 64$), the sample size given by G*Power for a two-sided independent-samples $t$-test with power $1-\beta = 0.80$, significance level $\alpha = 0.05$, and a medium effect size $d = 0.50$.
+\item \textbf{Treatment period and procedure:}
+\begin{itemize}
+\item \textbf{Pretest ($T_0$, week 0):} all participants complete the SCCS-30, the moral judgment test, the self-control scale, and the mindfulness scale.
+\item \textbf{Treatment (weeks 1--6, 42 days in total):} the experimental group follows the six-stage curriculum at one stage per week, with a daily \texttt{Seongri-Education} loop of about 15 minutes (reading one passage, quiet sitting in reverence, an inquiry worksheet twice a week, and a reflection record every evening). The control group does general reading over the same period and receives access to the program after the posttest.
+\item \textbf{Posttest ($T_1$, immediately after week 6)} and \textbf{follow-up ($T_2$, week 10, four weeks after the end):} to test the immediate emergence of effects and the persistence of behavior (``ultimate sincerity without cease'').
+\end{itemize}
+\end{itemize}
+
+\subsection*{2. Measurement instruments}
+\begin{table}[htbp]
+\centering
+\caption{Variables, instruments, and reliability criteria. Source: author, based on the scales cited.}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} L >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.9cm}}
+\toprule
+\textbf{Variable} & \textbf{Instrument} & \textbf{Items / scale} & \textbf{Reliability criterion} \\
+\midrule
+\textbf{Neo-Confucian cultivation competency} & Self-developed \textbf{SCCS-30} (six subscales, one for each stage, $\times$ 5 items) & 30 items / 5-point Likert & Cronbach's $\alpha \ge .80$ \\
+\textbf{Moral judgment} & Korean moral judgment test (K-DIT / P-index; see Rest et al., 1999) + rubric for six contemporary ethical dilemmas & 6 scenarios / 0--100 points & Inter-rater agreement $\kappa \ge .75$ \\
+\textbf{Self-control} & Korean Brief Self-Control Scale (Tangney et al., 2004) & 13 items / 5-point Likert & Cronbach's $\alpha \ge .80$ \\
+\textbf{Attention and reverence} & Mindful Attention Awareness Scale (MAAS; Brown \& Ryan, 2003) & 15 items / 6-point Likert & Cronbach's $\alpha \ge .82$ \\
+\textbf{Practice and reflection logs} & In-program cumulative sitting time, journal completion rate, qualitative reflective text & Behavioral logs + qualitative coding & Qualitative triangulation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{3. Statistical analysis and pilot check of the pipeline}
+The quantitative data collected will be analyzed with this repository's pipeline, \href{https://github.com/ohhyeongeun/Seongri-Education/blob/main/research/evaluation_analysis.py}{\texttt{research/\allowbreak{}evaluation\_\allowbreak{}analysis.py}}, in the following steps.
+\begin{enumerate}
+\item \textbf{Reliability and homogeneity:} Cronbach's $\alpha$ for each subscale and an independent-samples $t$-test between groups on pretest scores ($T_0$).
+\item \textbf{Within-group change:} paired $t$-tests and effect sizes (Cohen's $d$).
+\item \textbf{Net treatment effect:} difference-in-differences (DID) and analysis of covariance controlling for pretest scores (ANCOVA / OLS regression adjustment: $Y_{\text{post}} = \beta_0 + \beta_1 \text{Group} + \beta_2 Y_{\text{pre}} + \epsilon$).
+\item \textbf{Check on synthetic pilot data:} to check the statistical pipeline and its power before the actual study, a synthetic pilot dataset of 60 cases (30 experimental, 30 control; \texttt{research/pilot\_synthetic\_data.csv}) was generated and run, confirming that a pre--post and between-group comparison report is produced reproducibly.
+\end{enumerate}
+
+\section*{VI. Discussion and Conclusion}
+Starting from a translation and philosophical analysis of the 1820 edition, this study brought together in one system a six-stage curriculum through which people today can practice Neo-Confucian human formation in daily life, an open-source digital program (\texttt{Seongri-Education}), and a research design for testing its effect.
+
+Its scholarly and practical significance can be summarized in three points. First, \textbf{modern restoration of the classics and a turn to practice}. By carrying into a modern web and command-line environment the spirit of overcoming ``the book remains the book and I remain myself'' and of ``universal edification'' found in the Royal Preface and the Joseon \textit{eonhae}, it turns the classics from preserved documents into tools of daily cultivation. Second, \textbf{integration of an East Asian philosophy of self-cultivation with modern psychology and educational technology}. It connects the Neo-Confucian concepts of the human and moral minds, reverence and the investigation of principle, and vigilance in solitude and self-examination with the modern scientific language of self-control, mindfulness, critical ethical reasoning, and metacognitive reflection, and offers operational definitions and a scale (SCCS-30) that make empirical research possible. Third, \textbf{an open ecosystem for research and education}. By releasing the translation, paper, six-stage materials, working software, and analysis code on GitHub, it lays a foundation on which later researchers, educators, and learners can freely modify and extend the work and accumulate empirical data in schools, companies, and civic education.
+
+The study has clear limitations. First, the educational effect of the program has not yet been tested, and only synthetic data were used to try out the statistical procedure. Second, the SCCS-30 is a self-developed scale whose reliability and validity have not been confirmed. Third, the correspondence between Neo-Confucian concepts and those of modern psychology is the author's interpretation and does not mean that the two are the same. Fourth, because this is a quasi-experiment without random assignment, differences between groups cannot be fully controlled.
+
+Future research should carry out the six-week quasi-experiment in actual university and adult lifelong-learning settings according to this design, test the construct validity of the SCCS-30 (confirmatory factor analysis, CFA) and the long-term persistence of effects, and further develop a personalized learning environment by adding a Socratic AI dialogue function (審問) with ethical safeguards.
+
+\medskip
+\noindent\textbf{AI disclosure.} In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliography, recalculate the sample size, draft the limitations paragraph, and prepare this English translation, including the English renderings of the classical passages.
+
+\section*{References}
+\subsection*{1. Primary sources}
+\begin{itemize}[label={},leftmargin=1.5em,itemindent=-1.5em]
+\item 《大學·中庸 附諺解》 [\textit{Great Learning and Doctrine of the Mean with Vernacular Annotations}] (庚辰新刊 內閣藏板, 1820). Contains King Yeongjo's Royal Preface (1758); Zhu Xi, 《大學章句》 and 《中庸章句》 (1189); Hu Guang et al. (Ming), eds., 《四書大全》 (1415); and 《四書諺解》 (1590), compiled by order of King Seonjo of Joseon.
+\item 주희(朱熹) [Zhu Xi], trans. and annot. 성백효 (2015). 《대학·중용집주》 [Collected Commentaries on the \textit{Great Learning} and \textit{Doctrine of the Mean}]. 전통문화연구회.
+\end{itemize}
+\subsection*{2. Scholarly literature}
+\begin{itemize}[label={},leftmargin=1.5em,itemindent=-1.5em]
+  \item Aquino, K., \& Reed, A. (2002). The self-importance of moral identity. \textit{Journal of Personality and Social Psychology}, 83(6), 1423--1440.
+  \item Baumeister, R. F., Vohs, K. D., \& Tice, D. M. (2007). The strength model of self-control. \textit{Current Directions in Psychological Science}, 16(6), 351--355.
+  \item Baumeister, R. F., \& Tierney, J. (2011). \textit{Willpower: Rediscovering the Greatest Human Strength}. Penguin Press.
+  \item Brown, K. W., \& Ryan, R. M. (2003). The benefits of being present: Mindfulness and its role in psychological well-being. \textit{Journal of Personality and Social Psychology}, 84(4), 822--848.
+  \item Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. \textit{American Psychologist}, 54(7), 493--503.
+  \item Hagger, M. S., Chatzisarantis, N. L. D., Alberts, H., et al. (2016). A multilab preregistered replication of the ego-depletion effect. \textit{Perspectives on Psychological Science}, 11(4), 546--573.
+  \item Kahneman, D. (2011). \textit{Thinking, Fast and Slow}. Farrar, Straus and Giroux.
+  \item Rest, J. R., Narvaez, D., Thoma, S. J., \& Bebeau, M. J. (1999). DIT2: Devising and testing a revised instrument of moral judgment. \textit{Journal of Educational Psychology}, 91(4), 644--659.
+  \item Tangney, J. P., Baumeister, R. F., \& Boone, A. L. (2004). High self-control predicts good adjustment, less pathology, better grades, and interpersonal success. \textit{Journal of Personality}, 72(2), 271--324.
+  \item Twenge, J. M. (2017). \textit{iGen: Why Today's Super-Connected Kids Are Growing Up Less Rebellious, More Tolerant, Less Happy}. Atria Books.
+  \item Vohs, K. D., Schmeichel, B. J., Lohmann, S., et al. (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. \textit{Psychological Science}, 32(10), 1566--1581.
+\end{itemize}
+\section*{Appendix: Primary Texts Corresponding to the Six Stages}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Core primary texts in the 1820 edition corresponding to the six stages. Source: 1820 Royal Library edition.}
+\label{tab:primary-sources}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.4cm} L}
+\toprule
+\textbf{Stage} & \textbf{Source (1820 edition)} & \textbf{Primary text (Classical Chinese)} \\
+\midrule
+\textbf{1. Setting the will (立志)} & \textit{GL}, classic text / Royal Preface, pp.~2--3 & 大學之道，在明明德，在親民，在止於至善。 / 噫！明德在何？即在我一心。若能實下工夫，正若顏子所云「舜何人，余何人」者也。 \\
+\textbf{2. Abiding in reverence (居敬)} & \textit{GL}, classic text, comm. ch.~7 / \textit{DM}, ch.~1 & 知止而后有定，定而后能靜，靜而后能安。 / 心不在焉，視而不見，聽而不聞，食而不知其味。 / 君子戒慎乎其所不睹，恐懼乎其所不聞。 \\
+\textbf{3. Investigating principle (窮理)} & \textit{GL}, comm. ch.~5 (supplementary) / \textit{DM}, ch.~20 & 所謂致知在格物者，言欲致吾之知，在即物而窮其理也。至於用力之久，而一旦豁然貫通焉。 / 博學之，審問之，慎思之，明辨之，篤行之。 \\
+\textbf{4. Vigorous practice (力行)} & \textit{GL}, comm. ch.~6 / \textit{DM}, chs.~13, 20 & 所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。 / 忠恕違道不遠，施諸己而不願，亦勿施於人。 / 好學近乎知，力行近乎仁，知恥近乎勇。 \\
+\textbf{5. Self-examination (省察)} & \textit{GL}, comm. chs.~2, 6 / \textit{DM}, ch.~14 & 湯之盤銘曰：「苟日新，日日新，又日新。」 / 莫見乎隱，莫顯乎微，故君子慎其獨也。 / 射有似乎君子，失諸正鵠，反求諸其身。 \\
+\textbf{6. Cultivating the person (修身)} & \textit{GL}, classic text / \textit{DM}, ch.~1 & 自天子以至於庶人，壹是皆以修身為本。 / 喜怒哀樂之未發，謂之中；發而皆中節，謂之和。致中和，天地位焉，萬物育焉。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}
