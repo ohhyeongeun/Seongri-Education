@@ -1,0 +1,290 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\xeCJKsetup{CJKspace=true}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setlist{itemsep=2pt,topsep=4pt}
+\title{\textbf{面向性理学人格养成的数字修养教育程序之设计与实现}\\[4pt]
+\large ——以庚辰新刊内阁藏板《大学·中庸附谚解》的原典分析为中心——}
+\author{吴贤根（Hyeon-Geun Oh）\\[2pt]
+\small 清州大学地籍学科，韩国清州\\
+\small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{https://orcid.org/0009-0007-6327-2520}}
+\date{2026 年 12 月\\[2pt]\small 中文译本，以韩文版为准。原典引文保留底本的繁体字形。}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+在数字化转型和算法所致注意力分散日益加深的现代社会，人格教育面临“知行脱节（Knowing--Doing Gap）”。为克服这一问题，本研究对朝鲜性理学的核心修养经典——庚辰新刊内阁藏板（1820）《大学·中庸附谚解》（大學·中庸 附諺解）进行原典分析，据此设计并实现现代数字修养教育程序（\texttt{Seongri-Education}），并提出用于检验其教育效果的研究设计。
+
+原典分析的结果表明，《英祖大王御制》（1758）所诊断的“书自书、我自我”之弊，与今日偏重认知的伦理教育的局限在本质上相同；《大学》的三纲领、八条目与《中庸》的人心道心说、中和论、为学五目（博学、审问、慎思、明辨、笃行）互为表里，提供了统合培养道德判断力与自我控制力的系统修养原理。本研究从教育技术学角度加以重新诠释，得出\textbf{立志 $\rightarrow$ 居敬 $\rightarrow$ 穷理 $\rightarrow$ 力行 $\rightarrow$ 省察 $\rightarrow$ 修身}六阶段循环修养教育模型，并实现了将网页学习环境与基于 Python 命令行的每日省察引擎相结合的开源数字修养程序。此外，本研究构建了混合研究检验方案和自动化统计分析流程：采用为期 6 周、设对照组的前测—后测—追踪准实验设计，并结合 30 题性理学修养能力量表（SCCS-30）、道德判断力测验（K-DIT）和简式自我控制量表（BSCS）。本研究将传统东亚人格哲学整合为可运行的开源教育软件和实证研究框架，对人格教育学与教育技术学具有理论和实践意义。
+
+\medskip
+\noindent\textbf{关键词：}性理学；大学；中庸；庚辰新刊内阁藏板；数字修养教育；道德判断力；自我控制力；人格教育设计
+\end{abstract}
+
+\section*{一、绪论}
+\subsection*{1. 研究背景与必要性}
+现代数字文明极大地扩展了知识的可及性和信息处理速度，同时也带来严重的人格危机：注意力碎片化，追求即时快感导致自我控制力减弱，网络空间中的匿名性与道德松弛，以及共同体共情能力的下降（Twenge, 2017; Baumeister \& Tierney, 2011）。尤其在生成式人工智能和推荐算法日益代替人的认知判断与决策的时代，培养人所特有的\textbf{道德判断力}、\textbf{内在自我控制力}，以及自主确立人生目的的主体人格的教育，其重要性比以往任何时候都更为迫切。
+
+然而，现行学校和成人的人格教育存在两项结构性局限。第一是\textbf{知行脱节}：或把德目作为抽象知识传授，或止于一次性活动，未能转化为日常行为的改变。第二，人格教育或仅限于情感抚慰（“疗愈”），或相反地偏向遵守外在规范，缺乏能够统合认知探究（理解道理）、情感安定（治心）与伦理实践（社会责任）的哲学及教育技术框架。
+
+在这一点上，朝鲜时代 500 余年间作为人格养成与社会伦理核心教育课程的\textbf{性理学}，尤其是四书中凝聚学问体制与心性原理的\textbf{《大学》}和\textbf{《中庸》}的修养论，为现代人格教育提供了根本性的替代方案。朝鲜纯祖二十年（1820）由奎章阁刊行的\textbf{庚辰新刊内阁藏板《大学·中庸附谚解》}，结合了朱熹的章句与大全、《英祖大王御制》（1758），以及并记于栏外、使人人都能准确阅读原典并自行体认的韩文谚解，是当时最高水平的全人教育文本。
+
+\subsection*{2. 研究目的与研究问题}
+本研究以庚辰新刊内阁藏板《大学·中庸附谚解》的原典翻译和教育哲学分析为基础，旨在设计并实现使现代人能够在日常生活中自主实践性理学人格修养的数字教育程序，并构建用于实证检验其效果的研究模型。为此提出以下四个研究问题。
+\begin{enumerate}
+\item \textbf{研究问题 1：}性理学的人性观与庚辰新刊内阁藏板《大学·中庸附谚解》的修养思想，如何与现代道德判断力和自我控制力理论相衔接？
+\item \textbf{研究问题 2：}将《大学》与《中庸》互为表里的统合原理重构为现代教育课程时，可得出怎样的分阶段修养教育模型和教材体系？
+\item \textbf{研究问题 3：}将所得六阶段修养模型（立志、居敬、穷理、力行、省察、修身）实现为数字教育程序，需要哪些核心架构和交互功能？
+\item \textbf{研究问题 4：}检验该数字修养教育程序对学习者的道德判断力、自我控制力和修养能力的效果，应采用怎样的研究设计和分析程序？
+\end{enumerate}
+
+\section*{二、理论背景：性理学的人性观与教育哲学}
+\subsection*{1. 性理学的人性观：本然之性与气质之性}
+性理学不把人视为单纯满足欲望的有机体，也不视为环境的被动产物。《中庸》第一章如此宣明人性与教育的根源。
+\begin{quote}\small
+\textbf{【原始文献】}《中庸章句》第一章（庚辰新刊内阁藏板，第 26 页）\\
+\textbf{原文：}天命之謂性，率性之謂道，修道之謂教。\\
+\textbf{朝鲜谚解（中译）：}天所命者谓之性，循性谓之道，修道谓之教。
+\end{quote}
+对此，朱熹规定“性即理也”，并在《大学章句序》（1189）中阐明：人人生来即平等禀受仁、义、礼、智这一普遍道德原理，即\textbf{本然之性}，但由于\textbf{气质之性}的差异，需要教育与修养。
+\begin{quote}\small
+\textbf{【原始文献】}朱熹《大学章句序》（1189，内阁藏板，第 19--20 页）\\
+\textbf{原文：}蓋自天降生民，則既莫不與之以仁義禮智之性矣。然其氣質之稟或不能齊，是以不能皆有以知其性之所有而全之也。\\
+\textbf{今译：}自上天降生万民以来，无不赋予其仁、义、礼、智的本性。然而各人所禀的气质或有不齐，所以不能人人都知道自己本性中所具有的，并使之完全实现。
+\end{quote}
+朱熹又在《大学章句》经一章的注中，将\textbf{明德}定义为“人之所得乎天，而虛靈不昧，以具眾理而應萬事者也”。因此，在性理学中，教育（“修道之谓教”）不是强行灌输外在规范，而是矫正气质之偏与人欲之私，帮助学习者自行恢复内心本有的明德与道心的\textbf{“复性”过程}。
+
+\subsection*{2. 人心道心说与现代自我控制理论的会通}
+朱熹在《中庸章句序》（1189）中确立的十六字心传（\textbf{人心惟危，道心惟微，惟精惟一，允執厥中}）以及关于人心与道心关系的论述，与现代认知心理学和自我调节（self-regulation）研究呈现出精细的结构对应。
+\begin{quote}\small
+\textbf{【原始文献】}朱熹《中庸章句序》（1189，内阁藏板，第 8--11 页）\\
+\textbf{原文：}心之虛靈知覺，一而已矣，而以為有人心、道心之異者，則以其或生於形氣之私，或原於性命之正，而所以為知覺者不同，是以或危殆而不安，或微妙而難見耳。……精則察夫二者之間而不雜也，一則守其本心之正而不離也。從事於斯，無少間斷，必使道心常為一身之主，而人心每聽命焉，則危者安、微者著，而動靜云為自無過不及之差矣。\\
+\textbf{今译：}心的虚灵知觉只是一个而已。之所以认为有人心与道心的不同，是因为它或生于形气之私，或源于性命之正，用以知觉的根据不同，所以有时危殆而不安，有时微妙而难见。……“精”是明察二者之间而使其不相混杂，“一”是守住本心之正而不离失。在此处用功，没有片刻间断，务使道心常为一身之主，而人心每每听命于它，那么危殆者得以安稳，隐微者得以显著，动静言行自然没有过与不及的差失。
+\end{quote}
+
+\begin{table}[htbp]
+\centering
+\caption{性理学概念与现代对应概念。资料来源：作者的诠释；对应并不意味着二者相同。}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} L L}
+\toprule
+\textbf{概念（《中庸章句序》）} & \textbf{性理学定义} & \textbf{现代心理学与教育学对应概念} \\
+\midrule
+\textbf{人心} & 源于形气之私的生理性、冲动性欲求知觉；放任则危（惟危） & 系统 1：自动、冲动的加工，指向即时奖赏的欲求（Kahneman, 2011） \\
+\textbf{道心} & 源于性命之正的道德良知与普遍原理知觉；隐微而易失（惟微） & 系统 2：审慎的执行功能，内化的道德认同（Aquino \& Reed, 2002） \\
+\textbf{惟精} & 明察人心与道心的界限，使之不相混杂 & 元认知自我监控、认知重评、批判性伦理推理 \\
+\textbf{惟一} & 坚守本心之正，片刻不离 & 目标维持、执行意图（Gollwitzer, 1999）、自我控制力（Tangney et al., 2004） \\
+\textbf{允执厥中} & 道心为主而人心听命，达成无过与不及的和谐 & 情感与认知统合的道德判断，切合情境的实践智慧（\textit{phronesis}） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+尤其值得注意的是，性理学并不把人心视为应当消除的绝对之恶，而是追求“道心常為一身之主，人心每聽命焉”的统合性和谐。这与认为勉强压抑反而招致自我损耗（ego depletion）的自我控制研究（Baumeister et al., 2007）有相通之处。不过，在多个实验室共同进行的预注册重复研究中，这一效应几乎没有出现（Hagger et al., 2016; Vohs et al., 2021），因此本研究仅将其作为比较的线索，而不作为已确立的依据。性理学的视角提供了将价值内化与情绪调节相结合的可持续修养策略。
+
+\subsection*{3.《大学》与《中庸》教育哲学的表里结构}
+在《读大学法》（内阁藏板，第 9--18 页）中，朱熹如此规定两部经典的互补地位。
+\begin{quote}\small
+\textbf{【原始文献】}朱熹《读大学法》（讀大學法；内阁藏板，第 11--14 页）\\
+\textbf{原文：}大學是通言學之初終，中庸是指本原極致處。 / 今且熟讀大學作間架，却以他書填補去。\\
+\textbf{今译：}《大学》是通论为学始终的书，《中庸》则指向本原与极致之处。 / 如今且先熟读《大学》，立起间架，再用其他书填补进去。
+\end{quote}
+\begin{itemize}
+\item \textbf{《大学》的教育结构：}通过明明德、新民、止于至善的\textbf{三纲领（目标）}（“大學之道，在明明德，在親民，在止於至善”）与格物、致知、诚意、正心、修身、齐家、治国、平天下的\textbf{八条目（阶段）}（“自天子以至於庶人，壹是皆以修身為本”），将内在的认知与情意修养（格致诚正修）扩展为共同体的实践（齐治平），呈现出\textbf{修己治人}的外在间架。
+\item \textbf{《中庸》的教育结构：}通过未发时的\textbf{戒慎恐惧（居敬）}（“戒慎乎其所不睹，恐懼乎其所不聞”）与已发时的\textbf{慎独（省察）}（“莫見乎隱，莫顯乎微，故君子慎其獨也”）达至中和，并通过第二十章的\textbf{为学五目（博學之，審問之，慎思之，明辨之，篤行之）}与第二十七章的\textbf{“尊德性而道問學”}，呈现出兼养智性与德性的内在深化原理。
+\end{itemize}
+
+\section*{三、庚辰新刊内阁藏板《大学·中庸附谚解》的原典分析与现代诠释}
+\subsection*{1.《英祖大王御制》（1758）的教育学问题意识：“书自书，我自我”}
+作为本研究对照底本的庚辰新刊内阁藏板（1820）《大学·中庸附谚解》，卷首收录了英祖三十四年（1758）英祖 65 岁时亲撰的《英祖大王御制》7 面。英祖在 19 岁、29 岁、63 岁乃至 65 岁，终其一生反复讲读《大学》与《中庸》，并如此吐露最深的慨叹。
+\begin{quote}\small
+\textbf{【原始文献】}《英祖大王御制》（英祖大王御製；1758，庚辰新刊内阁藏板卷首，第 2--3 页）\\
+\textbf{原文：}然是書與中庸相為表裏，次序條理若是瞭然，而學者其猶書自書、我自我，可勝歎哉！噫！明德在何？即在我一心。明明德之工在何？亦在我一心。若能實下工夫，正若顏子所云「舜何人，余何人」者也。\\
+\textbf{今译：}然而此书与《中庸》互为表里，次序条理如此明了，学者却依然\textbf{书自是书，我自是我}，怎能叹息得尽！啊，明德在何处？就在我这一心。明明德的工夫在何处？也在我这一心。若能切实下工夫，那正如颜子所说：“舜是什么人，我是什么人？”
+\end{quote}
+这一诊断直指现代数字人格教育必须解决的核心课题。仅仅以电子书或视频课程提供古典原文，无法摆脱“书自书，我自我”。必须有这样一种交互式学习循环：使学习者\textbf{将原典字句与自己当日的情绪、冲突和选择直接对照，加以省察并反复实践（輪回以講，溫故知新）}。
+
+\subsection*{2. 朝鲜谚解的普遍教育精神与现代数字可及性}
+庚辰新刊内阁藏板的显著特征，是在汉文原文及朱子章句、大全注释的上方栏外，精细地并记了朝鲜时代的韩文谚解。例如，《大学》经一章的三纲领与传六章的诚意、慎独一节，原文与谚解精确对应如下。
+\begin{quote}\small
+\textbf{【原始文献与朝鲜谚解对照】}庚辰新刊内阁藏板《大學·中庸 附諺解》
+\begin{itemize}
+\item \textbf{《大学》经一章：}“大學之道，在明明德，在親民，在止於至善。”\\
+$\rightarrow$ \textbf{朝鲜谚解（中译）：}“大学之道，在于使明德彰明，在于使民更新，在于止于至善。”
+\item \textbf{《大学》传六章（第 90 页）：}“所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。故君子必慎其獨也。”\\
+$\rightarrow$ \textbf{朝鲜谚解（中译）：}“所谓使其意诚，是不要自己欺骗自己，如同厌恶恶臭，如同喜爱美色。这叫作自己快足（自慊），所以君子必定谨慎于其独处之时（獨）。”
+\end{itemize}
+\end{quote}
+这是\textbf{普遍教化（化民成俗）}精神的产物：不使性理学的修养智慧为少数精英汉学者所专有，而是通过母语使人人都能理解文意的细微脉络，并以之为自我修养之镜。本项目继承这一传统，将其重新诠释为数字原典学习馆，可在同一画面并列对照汉文原文、朝鲜谚解、现代韩语译文和性理学注释。
+
+\subsection*{3. 培养道德判断力与自我控制力的六阶段修养模型}
+基于原典分析的结果，我们将《大学》的八条目与《中庸》的为学五目、诚、中和论统合重构为\textbf{六阶段性理学人格养成模型}，使现代学习者能够以 1 日、1 周、6 周为单位循环实践。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[b/.style={draw,rounded corners,align=center,minimum width=4cm,minimum height=1.15cm,font=\small},>=Stealth]
+\node[b](a){\textbf{1. 立志}\\确立价值与目标};
+\node[b,right=0.8cm of a](c){\textbf{2. 居敬}\\专注与情绪安定};
+\node[b,right=0.8cm of c](d){\textbf{3. 穷理}\\批判性探究道理};
+\node[b,below=0.9cm of d](e){\textbf{4. 力行}\\日常伦理实践};
+\node[b,left=0.8cm of e](f){\textbf{5. 省察}\\慎独与自我矫正};
+\node[b,left=0.8cm of f](g){\textbf{6. 修身}\\人格统合与扩展};
+\draw[->](a)--(c);\draw[->](c)--(d);\draw[->](d)--(e);\draw[->](e)--(f);\draw[->](f)--(g);\draw[->](g)--(a);
+\end{tikzpicture}
+\caption{六阶段循环修养模型。资料来源：作者。}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{六阶段的原典依据、核心能力与现代机制。资料来源：作者。}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.6cm} L >{\raggedright\arraybackslash}p{3.0cm} L}
+\toprule
+\textbf{阶段} & \textbf{原典核心依据} & \textbf{培养的核心能力} & \textbf{现代心理与教育机制} \\
+\midrule
+\textbf{1. 立志} & 《大学》明明德、至善 /《中庸》天命之谓性 / 御制“舜何人，余何人” & 道德认同、人生目的 & 目标设定，澄清内在价值 \\
+\textbf{2. 居敬} & 《大学》正心、知止定静安虑得 /《中庸》戒慎恐惧、未发之中 & 自我控制力、专注、情绪调节 & 正念，以呼吸与静坐稳定注意 \\
+\textbf{3. 穷理} & 《大学》格物致知补亡章 /《中庸》博学、审问、慎思、明辨、执两用中 & 道德判断力、批判性思维 & 伦理困境审议，多视角推理，矫正认知偏差 \\
+\textbf{4. 力行} & 《大学》诚意、絜矩之道 /《中庸》笃行、忠恕、五达道 & 伦理实践力、共情行动 & 执行意图（若—则计划），习惯形成循环 \\
+\textbf{5. 省察} & 《大学》慎独、自慊、日新 /《中庸》反求诸己、内省不疚 & 元认知、自我矫正、道德诚实 & 结构化省察日志，基于反馈的行为修正 \\
+\textbf{6. 修身} & 《大学》修身齐家治国平天下 /《中庸》至诚无息、成己成物 & 全人格统合、共同体公民性 & 长期能力追踪，扩展社会关系与服务实践 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{四、数字修养教育程序（\texttt{Seongri-Education}）的设计与实现}
+\subsection*{1. 教育技术设计原理}
+本程序不是单纯传递知识的学习管理系统（LMS），而是设计为\textbf{“自主修养辅导系统（Self-Directed Cultivation Coaching System）”}，遵循以下五项设计原理。
+\begin{enumerate}
+\item \textbf{原典与实践直接相连：}一切修养活动（计时器、伦理探究、省察录）均与《大学》《中庸》的具体原文、谚解和译文字句相联系，以防“书自书，我自我”。
+\item \textbf{认知、情意与行动统合：}在单次学习中循环安排阅读（认知）、静坐与呼吸（情意与注意）、伦理分析（判断）、日常实践检核（行动）和慎独省察（元认知）。
+\item \textbf{非竞争的内在动机（自慊）：}排除可能招致虚伪炫示（的然而日亡）的外在排名和过度游戏化，采用将昨日之我与今日之我相比较的内在省察可视化（闇然而日章）。
+\item \textbf{隐私优先的本地存储（慎独）：}学习者私密的慎独省察记录不强制传送至外部服务器，而是保存于用户设备（LocalStorage / SQLite、JSON），仅在用户愿意时导出用于研究或回顾。
+\item \textbf{开源可复现与轻量：}无需依赖外部云服务或复杂构建，只凭标准网页浏览器和 Python 标准库即可立即运行，使学校、大学和社区均可部署。
+\end{enumerate}
+
+\subsection*{2. 系统架构与主要模块}
+\texttt{Seongri-Education} 应用具有双重界面：\textbf{前端网页修养馆（\texttt{application/web/}）}与\textbf{终端 CLI 修养辅导（\texttt{application/seongri\_cli/}）}。
+\begin{enumerate}
+\item \textbf{原典对照学习馆（Classic Parallel Reader）：}可按阶段和关键词即时检索并并列阅览《英祖大王御制》、《大学》经一章与传十章、《中庸》全部三十三章的汉文原文、朝鲜谚解、现代韩语译文和修养注释。
+\item \textbf{六阶段修养历程模块（6-Stage Curriculum Engine）：}逐阶段完成立志、居敬、穷理、力行、省察、修身各阶段的核心讲解、原典研读、自测问答和日常实践任务，并保存进度。
+\item \textbf{居敬静坐与呼吸计时器（Geogyeong Mindfulness Timer）：}提供 3、5、10、15 分钟的静坐计时和呼吸节奏引导（吸气 4 秒—停留 4 秒—呼气 6 秒），并自我记录修炼前后的心境（是否偏于忿懥、恐惧、好乐、忧患）。
+\item \textbf{穷理五步伦理探究工作单（Gungri Inquiry Lab）：}以《中庸》第二十章的\textbf{博学（掌握情境事实）$\rightarrow$ 审问（询问利益相关者）$\rightarrow$ 慎思（运用絜矩之道与时中）$\rightarrow$ 明辨（分辨义理与私欲）$\rightarrow$ 笃行（具体实践计划）}五步框架，将日常道德困境结构化地分析并保存。
+\item \textbf{慎独每日省察录（Daily Seongchal Journal）：}每晚以 1--5 点李克特量表自我检核六大修养领域（立志、居敬、穷理、力行、省察、修身），并记录当日“践行得好之处（自慊）”和“明日应矫正之处（日新）”。
+\item \textbf{六大修养能力雷达图与仪表板（Competency Dashboard）：}提供基于 SVG 的实时六边形雷达图、累计省察记录、连续修养天数（“至诚无息”指标）和 JSON 备份与恢复功能。
+\item \textbf{Python CLI 修养辅导（\texttt{seongri\_app.py}）：}在命令行环境中支持阅览今日经典一句（\texttt{quote}）、查询六阶段课程（\texttt{curriculum}）、五步穷理记录（\texttt{inquire}）、慎独省察记录（\texttt{reflect}）、性理学 30 题能力自评（\texttt{assess}）和累计成长报告（\texttt{report}）。
+\end{enumerate}
+
+\section*{五、检验教育效果的研究设计}
+\subsection*{1. 研究设计}
+为检验本数字修养教育程序的实证效果，本研究采用将\textbf{非等组前测—后测—追踪准实验设计}与质性省察日志内容分析相结合的\textbf{解释性序列混合研究设计（Explanatory Sequential Mixed-Methods Design）}。
+\begin{itemize}
+\item \textbf{研究对象：}大学生和一般成人学习者共 $N=128$ 人（实验组 $n=64$，等待对照组 $n=64$；以独立样本双侧 $t$ 检验、检验力 $1-\beta=0.80$、显著性水平 $\alpha=0.05$、中等效应量 $d=0.50$ 为标准，由 G*Power 算得的样本量）。
+\item \textbf{处理期与程序：}
+\begin{itemize}
+\item \textbf{前测（$T_0$，第 0 周）：}对全体参与者施测 SCCS-30、道德判断力测验、自我控制量表和正念量表。
+\item \textbf{教育处理（第 1--6 周，共 42 天）：}实验组每周一个阶段，完成六阶段课程，并每日进行约 15 分钟的 \texttt{Seongri-Education} 数字修养循环（阅读原典一节 + 居敬静坐 + 每周 2 次穷理工作单 + 每晚慎独省察录）。对照组同期进行一般通识阅读（后测后开放程序）。
+\item \textbf{后测（$T_1$，第 6 周结束后即刻）}与\textbf{追踪测（$T_2$，第 10 周，结束 4 周后）：}检验效果的即时显现与行为的持续性（“至诚无息”效应）。
+\end{itemize}
+\end{itemize}
+
+\subsection*{2. 测量工具}
+\begin{table}[htbp]
+\centering
+\caption{测量变量、工具与信度标准。资料来源：作者依据所引量表整理。}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} L >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+\textbf{测量变量} & \textbf{测量工具} & \textbf{题数 / 量尺} & \textbf{信度标准} \\
+\midrule
+\textbf{性理学修养能力} & 自编 \textbf{SCCS-30}（立志、居敬、穷理、力行、省察、修身 6 个分量表 × 5 题） & 30 题 / 5 点李克特 & Cronbach's $\alpha\ge .80$ \\
+\textbf{道德判断力} & 韩国版道德判断力测验（K-DIT / P-index；参见 Rest et al., 1999）+ 6 个现代伦理困境评分标准 & 6 个情境 / 0--100 分 & 评分者间一致性 $\kappa\ge .75$ \\
+\textbf{自我控制力} & 韩国版简式自我控制量表（Brief Self-Control Scale; Tangney et al., 2004） & 13 题 / 5 点李克特 & Cronbach's $\alpha\ge .80$ \\
+\textbf{专注与居敬} & 正念注意觉知量表（MAAS; Brown \& Ryan, 2003） & 15 题 / 6 点李克特 & Cronbach's $\alpha\ge .82$ \\
+\textbf{实践与省察日志} & 程序内静坐累计时间、省察日志完成率、质性省察文本 & 行为日志 + 质性编码 & 质性三角互证 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{3. 统计分析方法与分析流程的预检}
+所收集的定量数据将通过本仓库的 \href{https://github.com/ohhyeongeun/Seongri-Education/blob/main/research/evaluation_analysis.py}{\texttt{research/evaluation\_analysis.py}} 流程，按以下步骤检验。
+\begin{enumerate}
+\item \textbf{信度与同质性检验：}计算各分量表的 Cronbach's $\alpha$，并对前测分数（$T_0$）进行实验组与对照组的独立样本 $t$ 检验。
+\item \textbf{组内变化检验：}配对样本 $t$ 检验与效应量（Cohen's $d$）。
+\item \textbf{净处理效应估计：}双重差分法（DID），以及以前测分数为协变量的协方差分析（ANCOVA / OLS 回归调整：$Y_{\text{post}} = \beta_0 + \beta_1 \text{Group} + \beta_2 Y_{\text{pre}} + \epsilon$）。
+\item \textbf{合成预试数据检验：}为在正式研究开始前检查统计流程的妥当性与检验力，生成并检验了 60 人规模（实验组 30、对照组 30）的合成预试数据集（\texttt{research/pilot\_synthetic\_data.csv}），确认前测—后测—组间比较报告可以复现地产出。
+\end{enumerate}
+
+\section*{六、讨论与结论}
+本研究从庚辰新刊内阁藏板《大学·中庸附谚解》的原典翻译与哲学分析出发，将使现代人能够在日常中实践性理学人格养成的六阶段课程、开源数字修养教育程序（\texttt{Seongri-Education}）以及效果检验的研究设计，整合为一个有机体系。
+
+本研究的学术与实践意义可概括为三点。第一，\textbf{原典的现代复原与实践转化}。将《英祖大王御制》与朝鲜谚解本所蕴含的“克服书自书、我自我”和“普遍教化”精神承接到现代网页与 CLI 学习环境中，使经典不再是陈列的文献，而成为活的日常修养工具。第二，\textbf{东亚修养哲学与现代心理学、教育技术学的整合}。将性理学的人心道心、居敬穷理、慎独省察等概念，与自我控制力、正念、批判性伦理推理、元认知反思等现代科学语言相连接，提出使实证研究成为可能的操作性定义与量表（SCCS-30）。第三，\textbf{构建开放的研究与教育生态}。将原典译文、论文、六阶段教材、可运行软件和检验分析代码全部公开于 GitHub，为后续研究者、教育者和学习者自由修改与扩展，并在学校、企业和公民教育现场积累实证数据奠定基础。
+
+本研究有明确的局限。第一，程序的教育效果尚未检验，统计程序的试运行只使用了合成数据。第二，SCCS-30 是未经信度与效度确认的自编量表。第三，性理学概念与现代心理学概念的对应是作者的诠释，并不意味着两者相同。第四，由于是没有随机分配的准实验，无法控制组间的全部差异。
+
+今后的研究需要依照本研究设计，在实际大学和成人终身教育现场进行为期 6 周的准实验，实证检验 SCCS-30 的构念效度（验证性因素分析，CFA）与长期追踪的维持效果，并结合具备伦理保障的苏格拉底式 AI 问答（審問）辅助功能，进一步完善个性化的性理学修养学习环境。
+
+\medskip
+\noindent\textbf{AI 使用声明：}在 2026 年 12 月 26 日的修订中，使用 Claude（Anthropic）核对书目、重新计算样本量、起草局限段落，并制作本中文译本（包括谚解的中译与原典今译）。
+
+\section*{参考文献}
+\subsection*{1. 原典资料}
+\begin{itemize}[label={},leftmargin=1.5em,itemindent=-1.5em]
+\item 《大學·中庸 附諺解》（庚辰新刊 內閣藏板，1820）。收录《英祖大王御制》（1758）、朱熹《大学章句》《中庸章句》（1189）、明胡广等编《四书大全》（1415）、朝鲜宣祖命撰《四书谚解》（1590）。
+\item 朱熹著，성백효译注（2015）。《대학·중용집주》[《大学·中庸集注》]。전통문화연구회。
+\end{itemize}
+\subsection*{2. 学术文献}
+\begin{itemize}[label={},leftmargin=1.5em,itemindent=-1.5em]
+  \item Aquino, K., \& Reed, A. (2002). The self-importance of moral identity. \textit{Journal of Personality and Social Psychology}, 83(6), 1423--1440.
+  \item Baumeister, R. F., Vohs, K. D., \& Tice, D. M. (2007). The strength model of self-control. \textit{Current Directions in Psychological Science}, 16(6), 351--355.
+  \item Baumeister, R. F., \& Tierney, J. (2011). \textit{Willpower: Rediscovering the Greatest Human Strength}. Penguin Press.
+  \item Brown, K. W., \& Ryan, R. M. (2003). The benefits of being present: Mindfulness and its role in psychological well-being. \textit{Journal of Personality and Social Psychology}, 84(4), 822--848.
+  \item Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. \textit{American Psychologist}, 54(7), 493--503.
+  \item Hagger, M. S., Chatzisarantis, N. L. D., Alberts, H., et al. (2016). A multilab preregistered replication of the ego-depletion effect. \textit{Perspectives on Psychological Science}, 11(4), 546--573.
+  \item Kahneman, D. (2011). \textit{Thinking, Fast and Slow}. Farrar, Straus and Giroux.
+  \item Rest, J. R., Narvaez, D., Thoma, S. J., \& Bebeau, M. J. (1999). DIT2: Devising and testing a revised instrument of moral judgment. \textit{Journal of Educational Psychology}, 91(4), 644--659.
+  \item Tangney, J. P., Baumeister, R. F., \& Boone, A. L. (2004). High self-control predicts good adjustment, less pathology, better grades, and interpersonal success. \textit{Journal of Personality}, 72(2), 271--324.
+  \item Twenge, J. M. (2017). \textit{iGen: Why Today's Super-Connected Kids Are Growing Up Less Rebellious, More Tolerant, Less Happy}. Atria Books.
+  \item Vohs, K. D., Schmeichel, B. J., Lohmann, S., et al. (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. \textit{Psychological Science}, 32(10), 1566--1581.
+\end{itemize}
+\section*{附录：六阶段修养模型对应的核心原始文献对照}
+\begin{table}[htbp]
+\centering
+\small
+\caption{与六阶段修养模型对应的庚辰新刊内阁藏板核心原文。资料来源：庚辰新刊内阁藏板（1820）。}
+\label{tab:primary-sources}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{3.4cm} L}
+\toprule
+\textbf{阶段} & \textbf{出处（以内阁藏板为准）} & \textbf{原始文献原文（汉文）} \\
+\midrule
+\textbf{1. 立志} & 《大学》经一章 /《英祖大王御制》第 2--3 页 & 大學之道，在明明德，在親民，在止於至善。 / 噫！明德在何？即在我一心。若能實下工夫，正若顏子所云「舜何人，余何人」者也。 \\
+\textbf{2. 居敬} & 《大学》经一章、传七章 /《中庸》第一章 & 知止而后有定，定而后能靜，靜而后能安。 / 心不在焉，視而不見，聽而不聞，食而不知其味。 / 君子戒慎乎其所不睹，恐懼乎其所不聞。 \\
+\textbf{3. 穷理} & 《大学》传五章（补亡章）/《中庸》第二十章 & 所謂致知在格物者，言欲致吾之知，在即物而窮其理也。至於用力之久，而一旦豁然貫通焉。 / 博學之，審問之，慎思之，明辨之，篤行之。 \\
+\textbf{4. 力行} & 《大学》传六章 /《中庸》第十三章、第二十章 & 所謂誠其意者，毋自欺也。如惡惡臭，如好好色，此之謂自謙。 / 忠恕違道不遠，施諸己而不願，亦勿施於人。 / 好學近乎知，力行近乎仁，知恥近乎勇。 \\
+\textbf{5. 省察} & 《大学》传二章、传六章 /《中庸》第十四章 & 湯之盤銘曰：「苟日新，日日新，又日新。」 / 莫見乎隱，莫顯乎微，故君子慎其獨也。 / 射有似乎君子，失諸正鵠，反求諸其身。 \\
+\textbf{6. 修身} & 《大学》经一章 /《中庸》第一章 & 自天子以至於庶人，壹是皆以修身為本。 / 喜怒哀樂之未發，謂之中；發而皆中節，謂之和。致中和，天地位焉，萬物育焉。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}
